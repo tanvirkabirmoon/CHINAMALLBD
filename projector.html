@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HY320MINI Mini Projector – chinamallBD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+/* 🔄 Reset & Base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f7fb;
+  color: #2b2b2b;
+  line-height: 1.6;
+}
+
+/* 🎯 Hero Section */
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  color: #fff;
+  border-radius: 14px;
+  margin: 24px auto 30px;
+  background: linear-gradient(270deg, #1e3c72, #2a5298, #007bff, #00c6ff);
+  background-size: 600% 600%;
+  animation: heroGradient 12s ease infinite, fadeUp 0.9s ease-out;
+}
+@keyframes heroGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 📦 Container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  animation: fadeUp 0.8s ease-out;
+}
+
+/* 🖼️ Product Card */
+.product-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+.product-image { flex: 1 1 350px; max-width: 420px; text-align: center; }
+.product-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-image img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 24px rgba(0,123,255,0.45);
+}
+.gallery-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.gallery-thumbnails img {
+  width: 84px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, outline-color 0.2s ease;
+}
+.gallery-thumbnails img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 18px rgba(0,114,255,0.25);
+}
+.gallery-thumbnails img.active {
+  outline: 2px solid #007bff;
+  outline-offset: 3px;
+  box-shadow: 0 0 18px rgba(0,114,255,0.35);
+}
+
+/* 📋 Product Info */
+.product-info { flex: 2 1 600px; }
+.product-info h2 { font-size: 1.8em; margin-bottom: 12px; color: #007bff; }
+.features { list-style: none; margin-bottom: 18px; padding-left: 0; }
+.features li { margin-bottom: 8px; font-size: 0.96em; }
+
+/* 📊 Specifications */
+.spec-section { margin: 18px 0; }
+.spec-heading { font-size: 1.25em; margin-bottom: 14px; color: #007bff; font-weight: 700; }
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.spec-item {
+  background: #f7fbff;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.95em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* 🔘 Buttons */
+button {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 10px;
+  padding: 12px 20px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-cart, .submit-order {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  box-shadow: 0 6px 16px rgba(0,123,255,0.25);
+}
+.btn-cart:hover, .submit-order:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0,123,255,0.35);
+}
+.btn-clear {
+  background: linear-gradient(135deg, #ff4d4d, #ff6b6b);
+  box-shadow: 0 6px 16px rgba(255,77,77,0.25);
+}
+.btn-clear:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(255,107,107,0.35);
+}
+
+/* 🧾 Cart Summary */
+
+.cart-summary {
+  margin: 20px auto; max-width: 520px;
+  background: #f9fbff; border: 1px solid #e6eef9;
+  border-radius: 10px; padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-size: 1em;
+}
+.cart-summary h3 { color: #0072ff; margin-bottom: 10px; font-size: 1.12em; font-weight: 800; }
+.cart-summary p { margin: 6px 0; }
+.cart-summary strong { color: #005fd6; }
+.cart-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* 📝 Order Form */
+.order-form {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+.order-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.order-title {
+  text-align: center;
+  font-size: 1.4em;
+  margin-bottom: 20px;
+  color: #007bff;
+  font-weight: 800;
+}
+.order-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.order-card input,
+.order-card select,
+.order-card textarea {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.95em;
+  background: #f9fafb;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.order-card input:focus,
+.order-card select:focus,
+.order-card textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+}
+.order-card textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* 🌀 Spinner */
+.spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 🦶 Footer */
+.footer {
+  text-align: center;
+  font-size: 0.92em;
+  color: #8a8a8a;
+  margin-top: 30px;
+}
+
+/* ✨ Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+<body>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="product-title">HY320MINI Mini Projector</h1>
+    <p class="subtitle">Portable Mini Projector for Home & Office</p>
+    <p class="trial">BDT 7000 </p>
+    <p class="ratin">⭐⭐⭐⭐☆ (4.3/5) — 83 reviews</p>
+  </section>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Product Card -->
+    <section class="product-card" id="productCard">
+      <div class="product-image">
+        <!-- Main image -->
+        <img id="mainPreview" src="PROJECTOR/1.png" alt="HY320MINI Mini Projector Front View" />
+
+        <!-- Gallery -->
+        <div class="gallery-thumbnails">
+          <img src="PROJECTOR/1.png" alt="Front View" data-full="PROJECTOR/1.png" class="active" />
+          <img src="PROJECTOR/2.png" alt="Side View" data-full="PROJECTOR/2.png" />
+          <img src="PROJECTOR/3.png" alt="Back View" data-full="PROJECTOR/3.png" />
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h2 class="product-name">HY320MINI – Compact & Smart Projector</h2>
+        <ul class="features">
+          <li><strong>OS:</strong> Android 11.0 Smart OS</li>
+          <li><strong>Resolution:</strong> Native 720P with 4K support</li>
+          <li><strong>Connectivity:</strong> WiFi 6 & Bluetooth 5.0</li>
+          <li><strong>Keystone:</strong> Auto correction</li>
+          <li><strong>Design:</strong> 180° rotatable body</li>
+          <li><strong>Audio:</strong> Stereo speakers</li>
+          <li><strong>Mirroring:</strong> AirPlay & Miracast</li>
+        </ul>
+
+        <section class="spec-section">
+          <h3 class="spec-heading">Specifications</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><strong>Product Name:</strong> HY320MINI</div>
+            <div class="spec-item"><strong>Projection Size:</strong> 200 inches</div>
+            <div class="spec-item"><strong>CPU:</strong> Allwinner H713 Quad-core</div>
+            <div class="spec-item"><strong>Connectivity:</strong> WiFi 6 (2.4G/5G)</div>
+            <div class="spec-item"><strong>Resolution:</strong> 1080P (1920×1080)</div>
+            <div class="spec-item"><strong>Category:</strong> Home projector</div>
+            <div class="spec-item"><strong>Display:</strong> Full HD 1080P</div>
+            <div class="spec-item"><strong>Features:</strong> Rotatable, WiFi 6 & BT 5.0</div>
+          </div>
+        </section>
+
+        <button class="btn-cart" type="button" id="btnAddToCart">Add to Cart</button>
+      </div>
+    </section>
+
+    <!-- Cart Summary -->
+    <section id="cartSummary" class="cart-summary"></section>
+
+    <!-- Order Form -->
+    <section class="order-form">
+      <div class="order-card" id="orderCard">
+        <h3 class="order-title">Place Your Order</h3>
+        <form id="orderForm">
+          <input id="name" type="text" placeholder="Your Name" required />
+          <input id="phone" type="text" placeholder="Mobile Number (e.g., 01XXXXXXXXX)" required />
+          <input id="address" type="text" placeholder="Delivery Address" required />
+
+          <input id="quantity" type="number" min="1" value="1" placeholder="Quantity" required />
+
+          <select id="delivery">
+            <option>Home Delivery</option>
+          </select>
+          <select id="payment">
+            <option>Cash on Delivery</option>
+          </select>
+          <textarea id="note" placeholder="Note (Optional)"></textarea>
+
+          <button id="btnSubmit" class="submit-order" type="submit">
+            <span class="btn-text">Submit Order</span>
+            <span id="spinner" class="spinner"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Brought to you by cinemalBD — Smart Living Starts Here.
+  </footer>
+
+  <script>
+
+
+// === Constants ===
+const WHATSAPP_NUMBER = "8801978595259";
+const PRODUCT_NAME    = "HY320MINI Mini Projector";
+const PRODUCT_PRICE   = 7000;
+const DELIVERY_CHARGE = 120;
+
+// === State ===
+let cartQuantity = 0;
+
+// === Elements ===
+const cartSummaryEl    = document.getElementById("cartSummary");
+const orderFormSection = document.querySelector(".order-form");
+const orderCard        = document.getElementById("orderCard");
+const qtyInput         = document.getElementById("quantity");
+const btnAddToCart     = document.getElementById("btnAddToCart");
+const btnSubmit        = document.getElementById("btnSubmit");
+const spinner          = document.getElementById("spinner");
+const orderForm        = document.getElementById("orderForm");
+
+// === Gallery: swap main image on thumbnail click ===
+document.addEventListener("DOMContentLoaded", () => {
+  const card    = document.getElementById("productCard");
+  if (!card) return;
+
+  const mainImg = card.querySelector("#mainPreview");
+  const gallery = card.querySelector(".gallery-thumbnails");
+  if (!mainImg || !gallery) return;
+
+  gallery.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.tagName !== "IMG") return;
+
+    const full = t.getAttribute("data-full");
+    if (!full) return;
+
+    // Swap main image with fade effect
+    mainImg.style.opacity = "0.6";
+    mainImg.src = full;
+    mainImg.onload = () => { mainImg.style.opacity = "1"; };
+
+    // Highlight active thumbnail
+    gallery.querySelectorAll("img").forEach(img => img.classList.remove("active"));
+    t.classList.add("active");
+  });
+});
+
+// === Scroll to Order Form ===
+function scrollToOrderForm() {
+  if (!orderFormSection || !orderCard) return;
+  orderFormSection.scrollIntoView({ behavior: "smooth" });
+  orderCard.classList.add("flash");
+  setTimeout(() => orderCard.classList.remove("flash"), 1200);
+}
+
+// === Quantity Helpers ===
+function getQtyFromField() {
+  if (!qtyInput) return 0;
+  const n = parseInt(qtyInput.value, 10);
+  return isNaN(n) || n < 1 ? 0 : n;
+}
+function getEffectiveQty() {
+  return getQtyFromField(); // Always trust the form field
+}
+
+// === Cart Summary Renderer ===
+function renderCartSummary() {
+  if (!cartSummaryEl) return;
+
+  const q        = getEffectiveQty();
+  const total    = PRODUCT_PRICE * q;
+  const delivery = q > 0 ? DELIVERY_CHARGE : 0;
+  const grand    = total + delivery;
+
+  cartSummaryEl.innerHTML = `
+    <h3>Cart Summary</h3>
+    <p><strong>Items:</strong> ${q > 0 ? `${q} × ${PRODUCT_NAME}` : "No items added yet."}</p>
+    <p><strong>Total Price:</strong> ৳${total}</p>
+    <p><strong>Delivery Charge:</strong> ৳${delivery}</p>
+    <p><strong>Grand Total:</strong> ৳${grand}</p>
+    ${q > 0 ? `<div class="cart-actions">
+      <button class="btn-clear" type="button" id="btnClearCartDyn">Clear Cart</button>
+    </div>` : ""}
+  `;
+
+  // Bind Clear Cart button if it exists
+  const btnClearCartDyn = document.getElementById("btnClearCartDyn");
+  if (btnClearCartDyn) btnClearCartDyn.addEventListener("click", clearCart);
+}
+
+// === Cart Actions ===
+function addToCart() {
+  cartQuantity = getQtyFromField() + 1;
+  if (qtyInput) qtyInput.value = cartQuantity;
+  renderCartSummary();
+  scrollToOrderForm();
+}
+
+function clearCart() {
+  const confirmClear = confirm("Are you sure you want to clear the cart?");
+  if (!confirmClear) return;
+
+  cartQuantity = 0;
+  if (qtyInput) qtyInput.value = ""; // clear field completely
+  renderCartSummary();
+}
+
+// === Validation ===
+function validateInputs() {
+  const nameEl    = document.getElementById("name");
+  const phoneEl   = document.getElementById("phone");
+  const addressEl = document.getElementById("address");
+
+  const name    = (nameEl?.value || "").trim();
+  const phone   = (phoneEl?.value || "").trim();
+  const address = (addressEl?.value || "").trim();
+
+  if (!name || !phone || !address) {
+    alert("Please fill in Name, Mobile Number, and Address.");
+    return false;
+  }
+  if (!/^01\d{9}$/.test(phone)) {
+    return confirm("Mobile number looks unusual. Proceed anyway?");
+  }
+  return true;
+}
+
+// === Order Submission ===
+function placeOrder() {
+  const name     = (document.getElementById("name")?.value || "").trim();
+  const phone    = (document.getElementById("phone")?.value || "").trim();
+  const address  = (document.getElementById("address")?.value || "").trim();
+  const delivery = (document.getElementById("delivery")?.value || "Home Delivery").trim();
+  const payment  = (document.getElementById("payment")?.value || "Cash on Delivery").trim();
+  const note     = (document.getElementById("note")?.value || "").trim();
+
+  const q            = getEffectiveQty();
+  const total        = PRODUCT_PRICE * q;
+  const deliveryCost = q > 0 ? DELIVERY_CHARGE : 0;
+  const grand        = total + deliveryCost;
+
+  const details = [
+    `Order: ${PRODUCT_NAME}`,
+    `Quantity: ${q}`,
+    `Total Price: ৳${total}`,
+    `Delivery Charge: ৳${deliveryCost}`,
+    `Grand Total: ৳${grand}`,
+    `Delivery: ${delivery}`,
+    `Payment: ${payment}`,
+    `Name: ${name}`,
+    `Mobile: ${phone}`,
+    `Address: ${address}`,
+    note ? `Note: ${note}` : ""
+  ].filter(Boolean);
+
+  const msg = encodeURIComponent(details.join("\n"));
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+  if (spinner) spinner.style.display = "inline-block";
+  if (btnSubmit) btnSubmit.disabled = true;
+
+  setTimeout(() => { window.location.href = url; }, 300);
+}
+
+// === Event Bindings ===
+if (orderForm) {
+  orderForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (validateInputs()) placeOrder();
+  });
+}
+if (btnAddToCart) btnAddToCart.addEventListener("click", addToCart);
+if (qtyInput) {
+  qtyInput.addEventListener("input", renderCartSummary);
+  qtyInput.addEventListener("change", renderCartSummary);
+}
+
+// === Initial Render ===
+renderCartSummary();
+window.goToOrderForm = scrollToOrderForm;
+
+
+
+  </script>
+</body>
+</html>

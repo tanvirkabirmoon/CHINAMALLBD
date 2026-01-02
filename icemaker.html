@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Ice Maker i5 – chinamallBD</title>
+  <style>
+  /* === Reset & Base === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f7fb;
+  color: #2b2b2b;
+  line-height: 1.6;
+}
+
+/* === Hero (Animated Blue Gradient) === */
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  color: #fff;
+  border-radius: 14px;
+  margin: 24px auto 30px;
+  background: linear-gradient(270deg, #1e3c72, #2a5298, #0072ff);
+  background-size: 600% 600%;
+  animation: heroGradient 12s ease infinite, fadeUp 0.9s ease-out;
+}
+@keyframes heroGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Container === */
+.container {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  animation: fadeUp 0.8s ease-out;
+}
+
+/* === Header === */
+.header { text-align: center; margin-bottom: 15px; }
+.product-title {
+  font-size: 2.3em; font-weight: 800; letter-spacing: 0.3px; color: #e5e6e7;
+}
+.subtitle { font-size: 1.1em; color: #b5b8b9; margin-top: 6px; }
+.trial { margin-top: 10px; font-weight: 700; color: #e5e6e7; font-size: 1.5em;}
+.ratin { margin-top: 10px; font-weight: 700; color: #FFD700; }
+
+/* === Product Card === */
+.product-card {
+  display: flex; flex-wrap: wrap; gap: 28px;
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  padding: 20px; margin-bottom: 28px;
+  animation: fadeUp 1s ease-out;
+}
+.product-image { flex: 1 1 350px; max-width: 420px; text-align: center; }
+.product-image img {
+  width: 100%; border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+.product-image img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 24px rgba(0,114,255,0.45);
+}
+.product-info { flex: 2 1 600px; }
+.product-info h2 { font-size: 1.8em; margin-bottom: 12px; color: #0072ff; }
+.features { list-style: none; margin-bottom: 18px; padding-left: 0; }
+.features li { margin-bottom: 8px; font-size: 0.96em; }
+
+/* === Specifications === */
+.spec-section { margin: 18px 0; }
+.spec-heading { font-size: 1.25em; margin-bottom: 14px; color: #0072ff; font-weight: 700; }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.spec-item {
+  background: #f7fbff; padding: 12px 14px;
+  border-radius: 8px; font-size: 0.95em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.spec-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,114,255,0.15);
+}
+
+/* === Buttons (Gradient Glow + Ripple) === */
+button {
+  position: relative;
+  overflow: hidden; /* ripple effect */
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 10px; /* smoother corners */
+  padding: 12px 20px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+/* 🔵 Blue Buttons (Add to Cart + Submit) */
+.btn-cart, .submit-order {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite, glowBlue 2.2s ease-in-out infinite;
+  box-shadow: 0 6px 16px rgba(0,123,255,0.25);
+}
+.btn-cart:hover, .submit-order:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0,123,255,0.35);
+  filter: brightness(1.05);
+}
+.btn-cart:active, .submit-order:active {
+  transform: scale(0.96);
+}
+
+/* 🔴 Clear Cart (Red Gradient) */
+.btn-clear {
+  background: linear-gradient(135deg, #ff4d4d, #ff6b6b);
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite, glowRed 2.2s ease-in-out infinite;
+  box-shadow: 0 6px 16px rgba(255,77,77,0.25);
+}
+.btn-clear:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(255,107,107,0.35);
+  filter: brightness(1.05);
+}
+.btn-clear:active {
+  transform: scale(0.96);
+}
+
+/* ✨ Ripple Effect */
+button::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.45s ease, height 0.45s ease, opacity 0.8s ease;
+}
+button:active::after {
+  width: 220%; height: 220%; opacity: 0;
+}
+
+/* === Animations for Glow === */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes glowBlue {
+  0% { box-shadow: 0 0 10px rgba(0,123,255,0.35); }
+  50% { box-shadow: 0 0 20px rgba(0,123,255,0.65); }
+  100% { box-shadow: 0 0 10px rgba(0,123,255,0.35); }
+}
+@keyframes glowRed {
+  0% { box-shadow: 0 0 10px rgba(255,77,77,0.35); }
+  50% { box-shadow: 0 0 20px rgba(255,77,77,0.65); }
+  100% { box-shadow: 0 0 10px rgba(255,77,77,0.35); }
+}
+
+
+/* === Cart Summary === */
+.cart-summary {
+  margin: 20px auto; max-width: 520px;
+  background: #f9fbff; border: 1px solid #e6eef9;
+  border-radius: 10px; padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-size: 1em;
+}
+.cart-summary h3 { color: #0072ff; margin-bottom: 10px; font-size: 1.12em; font-weight: 800; }
+.cart-summary p { margin: 6px 0; }
+.cart-summary strong { color: #005fd6; }
+.cart-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* Flash feedback when cart updates */
+.flash { animation: flashBg 0.6s ease; }
+@keyframes flashBg {
+  from { background-color: #d9ecff; }
+  to   { background-color: transparent; }
+}
+
+/* === Gallery === */
+.gallery-thumbnails {
+  display: flex; justify-content: center; gap: 10px; margin-top: 16px;
+}
+.gallery-thumbnails img {
+  width: 84px; height: 62px; object-fit: cover;
+  border-radius: 8px; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  opacity: 0; transform: scale(0.9);
+  animation: popIn 0.5s ease forwards;
+  transition: transform 0.2s ease, outline-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gallery-thumbnails img:nth-child(1) { animation-delay: 0.2s; }
+.gallery-thumbnails img:nth-child(2) { animation-delay: 0.4s; }
+.gallery-thumbnails img:nth-child(3) { animation-delay: 0.6s; }
+.gallery-thumbnails img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 18px rgba(0,114,255,0.25);
+}
+.gallery-thumbnails img.active {
+  outline: 2px solid #0072ff; outline-offset: 3px;
+  box-shadow: 0 0 18px rgba(0,114,255,0.35);
+}
+
+/* === Order Form === */
+.order-form { margin-top: 30px; display: flex; justify-content: center; }
+.order-card {
+  background: #f0f8ff; padding: 20px; border-radius: 12px;
+  max-width: 520px; width: 100%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  animation: fadeUp 1s ease-out;
+}
+.order-title {
+  text-align: center; font-size: 1.35em; margin-bottom: 18px; color: #0072ff; font-weight: 800;
+}
+.order-card form { display: flex; flex-direction: column; gap: 12px; }
+.order-card input, .order-card select, .order-card textarea {
+  padding: 11px; border: 1px solid #cfd8e3;
+  border-radius: 8px; font-size: 0.96em;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.order-card input:focus, .order-card select:focus, .order-card textarea:focus {
+  outline: none;
+  border-color: #0072ff;
+  box-shadow: 0 0 0 3px rgba(0,114,255,0.18);
+}
+.order-card textarea { resize: vertical; min-height: 90px; }
+.submit-order { display: flex; align-items: center; justify-content: center; }
+.btn-text { margin-right: 8px; }
+.spinner {
+  display: none; width: 16px; height: 16px;
+  border: 2px solid #fff; border-top: 2px solid transparent;
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* === Footer === */
+.footer { text-align: center; font-size: 0.92em; color: #8a8a8a; margin-top: 30px; }
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .product-card { flex-direction: column; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .product-image { max-width: 100%; }
+}
+
+/* === Animations === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes glowBlue {
+  0% { box-shadow: 0 0 10px rgba(0,114,255,0.35); }
+  50% { box-shadow: 0 0 20px rgba(0,114,255,0.65); }
+  100% { box-shadow: 0 0 10px rgba(0,114,255,0.35); }
+}
+@keyframes glowRed {
+  0% { box-shadow: 0 0 10px rgba(255,75,43,0.35); }
+  50% { box-shadow: 0 0 20px rgba(255,75,43,0.65); }
+  100% { box-shadow: 0 0 10px rgba(255,75,43,0.35); }
+}
+@keyframes popIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+  </style>
+</head>
+
+<body>
+<!-- Hero Section -->
+<section class="hero">
+  <h1 class="product-title">Smart Ice Maker i5</h1>
+  <p class="subtitle">Portable Wireless Ice Machine for Home & Office</p>
+  <p class="trial">৳20,000</p>
+  <p class="ratin">★★★★★ (4.8/5) — 112 reviews</p>
+</section>
+
+<!-- Main Container -->
+<div class="container">
+
+    <!-- Product Card -->
+    <section class="product-card" id="productCard">
+      <div class="product-image">
+        <!-- Main image -->
+        <img id="mainPreview" src="ICE/PIC1.jpeg" alt="HY320MINI Mini Projector Front View" />
+
+        <!-- Gallery -->
+        <div class="gallery-thumbnails">
+          <img src="ICE/PIC1.jpeg" alt="Front View" data-full="ICE/PIC1.jpeg" class="active" />
+          <img src="ICE/PIC2.jpeg" alt="Side View" data-full="ICE/PIC2.jpeg" />
+          <img src="ICE/PIC3.jpeg" alt="Back View" data-full="ICE/PIC3.jpeg" />
+        </div>
+      </div>
+        <!-- Specifications -->
+      <div class="product-info">
+        <h2 class="product-name">HY320MINI – Compact & Smart Projector</h2>
+        <ul class="features">
+          <li><strong>OS:</strong> Android 11.0 Smart OS</li>
+          <li><strong>Resolution:</strong> Native 720P with 4K support</li>
+          <li><strong>Connectivity:</strong> WiFi 6 & Bluetooth 5.0</li>
+          <li><strong>Keystone:</strong> Auto correction</li>
+          <li><strong>Design:</strong> 180° rotatable body</li>
+          <li><strong>Audio:</strong> Stereo speakers</li>
+          <li><strong>Mirroring:</strong> AirPlay & Miracast</li>
+        </ul>
+
+              <section class="spec-section">
+        <h3 class="spec-heading">Specifications</h3>
+        <div class="spec-grid">
+          <div class="spec-item"><strong>Brand Name:</strong> CKGO</div>
+          <div class="spec-item"><strong>Product:</strong> Smart Ice Maker</div>
+          <div class="spec-item"><strong>Model:</strong> i5</div>
+          <div class="spec-item"><strong>Rated Voltage:</strong> 220V / 110V</div>
+          <div class="spec-item"><strong>Rated Frequency:</strong> 50Hz / 60Hz</div>
+          <div class="spec-item"><strong>Rated Power:</strong> 75W / 85W</div>
+          <div class="spec-item"><strong>Capacity:</strong> 1.3L</div>
+          <div class="spec-item"><strong>Dimensions:</strong> 222 × 294 × 290 mm</div>
+          <div class="spec-item"><strong>Intelligent Type:</strong> Wi‑Fi connection, remote control via app</div>
+          <div class="spec-item"><strong>Color:</strong> Off‑white</div>
+        </div>
+      </section>
+
+      <button class="btn-cart" type="button" id="btnAddToCart">Add to Cart</button>
+    </div>
+  </section>
+
+
+
+
+      <!-- Specifications -->
+
+  <!-- Cart Summary -->
+  <section id="cartSummary" class="cart-summary"></section>
+
+  <!-- Order Form -->
+  <section class="order-form">
+    <div class="order-card" id="orderCard">
+      <h3 class="order-title">🛒 Place Your Order</h3>
+      <form id="orderForm">
+        <input id="name" type="text" placeholder="Your Name" required />
+        <input id="phone" type="tel" placeholder="Mobile Number (e.g., 01XXXXXXXXX)" required />
+        <input id="address" type="text" placeholder="Delivery Address" required />
+
+        <input id="quantity" type="number" min="1" value="1" placeholder="Quantity" required />
+
+        <select id="delivery">
+          <option>Home Delivery</option>
+        </select>
+        <select id="payment">
+          <option>Cash on Delivery</option>
+        </select>
+        <textarea id="note" placeholder="Note (Optional)"></textarea>
+
+        <button id="btnSubmit" class="submit-order" type="submit">
+          <span class="btn-text">Submit Order</span>
+          <span id="spinner" class="spinner"></span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  Brought to you by chinamallBD — Smart Living Starts Here.
+</footer>
+
+
+
+<script>
+// === Constants ===
+const WHATSAPP_NUMBER = "8801978595259";
+const PRODUCT_NAME    = "Smart Ice Maker i5";
+const PRODUCT_PRICE   = 20000;
+const DELIVERY_CHARGE = 120;
+
+// === State ===
+let cartQuantity = 0;
+
+// === Elements ===
+const cartSummaryEl    = document.getElementById("cartSummary");
+const orderFormSection = document.querySelector(".order-form");
+const orderCard        = document.getElementById("orderCard");
+const qtyInput         = document.getElementById("quantity");
+const btnAddToCart     = document.getElementById("btnAddToCart");
+const btnSubmit        = document.getElementById("btnSubmit");
+const spinner          = document.getElementById("spinner");
+const orderForm        = document.getElementById("orderForm");
+
+// === Gallery: thumbnail click swaps main image ===
+document.addEventListener("DOMContentLoaded", () => {
+  const card    = document.getElementById("productCard");
+  const mainImg = card?.querySelector("#mainPreview");
+  const gallery = card?.querySelector(".gallery-thumbnails");
+  if (!mainImg || !gallery) return;
+
+  // Sync initial thumbnail
+  const activeThumb = gallery.querySelector("img.active");
+  if (activeThumb?.dataset?.full) {
+    mainImg.src = activeThumb.dataset.full;
+  }
+
+  gallery.addEventListener("click", (e) => {
+    const img = e.target.closest("img");
+    if (!img) return;
+
+    const full = img.dataset.full;
+    if (!full) return;
+
+    const previousSrc = mainImg.src;
+    mainImg.style.opacity = "0.6";
+
+    mainImg.onload = () => {
+      mainImg.style.opacity = "1";
+      gallery.querySelectorAll("img").forEach(i => i.classList.remove("active"));
+      img.classList.add("active");
+    };
+    mainImg.onerror = () => {
+      mainImg.src = previousSrc;
+      mainImg.style.opacity = "1";
+      alert("Image failed to load. Check file name or extension.");
+    };
+
+    mainImg.src = full;
+  });
+});
+
+// === Scroll to Order Form ===
+function scrollToOrderForm() {
+  if (!orderFormSection || !orderCard) return;
+  orderFormSection.scrollIntoView({ behavior: "smooth" });
+  orderCard.classList.add("flash");
+  setTimeout(() => orderCard.classList.remove("flash"), 1200);
+}
+
+// === Quantity Helpers ===
+function getQtyFromField() {
+  const n = parseInt(qtyInput?.value || "0", 10);
+  return isNaN(n) || n < 1 ? 0 : n;
+}
+function getEffectiveQty() {
+  return getQtyFromField();
+}
+
+// === Cart Summary Renderer ===
+function renderCartSummary() {
+  const q        = getEffectiveQty();
+  const total    = PRODUCT_PRICE * q;
+  const delivery = q > 0 ? DELIVERY_CHARGE : 0;
+  const grand    = total + delivery;
+
+  cartSummaryEl.innerHTML = `
+    <h3>Cart Summary</h3>
+    <p><strong>Items:</strong> ${q > 0 ? `${q} × ${PRODUCT_NAME}` : "No items added yet."}</p>
+    <p><strong>Total Price:</strong> ৳${total}</p>
+    <p><strong>Delivery Charge:</strong> ৳${delivery}</p>
+    <p><strong>Grand Total:</strong> ৳${grand}</p>
+    ${q > 0 ? `<div class="cart-actions">
+      <button class="btn-clear" type="button" id="btnClearCartDyn">Clear Cart</button>
+    </div>` : ""}
+  `;
+
+  const btnClearCartDyn = document.getElementById("btnClearCartDyn");
+  if (btnClearCartDyn) btnClearCartDyn.addEventListener("click", clearCart);
+}
+
+// === Cart Actions ===
+function addToCart() {
+  cartQuantity = getQtyFromField() + 1;
+  if (qtyInput) qtyInput.value = cartQuantity;
+  renderCartSummary();
+  scrollToOrderForm();
+}
+
+function clearCart() {
+  if (!confirm("Are you sure you want to clear the cart?")) return;
+  cartQuantity = 0;
+  if (qtyInput) qtyInput.value = "";
+  renderCartSummary();
+}
+
+// === Validation ===
+function validateInputs() {
+  const name    = document.getElementById("name")?.value.trim();
+  const phone   = document.getElementById("phone")?.value.trim();
+  const address = document.getElementById("address")?.value.trim();
+
+  if (!name || !phone || !address) {
+    alert("Please fill in Name, Mobile Number, and Address.");
+    return false;
+  }
+  if (!/^01\d{9}$/.test(phone)) {
+    return confirm("Mobile number looks unusual. Proceed anyway?");
+  }
+  return true;
+}
+
+// === Order Submission ===
+function placeOrder() {
+  const name     = document.getElementById("name")?.value.trim();
+  const phone    = document.getElementById("phone")?.value.trim();
+  const address  = document.getElementById("address")?.value.trim();
+  const delivery = document.getElementById("delivery")?.value.trim() || "Home Delivery";
+  const payment  = document.getElementById("payment")?.value.trim() || "Cash on Delivery";
+  const note     = document.getElementById("note")?.value.trim();
+
+  const q            = getEffectiveQty();
+  const total        = PRODUCT_PRICE * q;
+  const deliveryCost = q > 0 ? DELIVERY_CHARGE : 0;
+  const grand        = total + deliveryCost;
+
+  const details = [
+    `Order: ${PRODUCT_NAME}`,
+    `Quantity: ${q}`,
+    `Total Price: ৳${total}`,
+    `Delivery Charge: ৳${deliveryCost}`,
+    `Grand Total: ৳${grand}`,
+    `Delivery: ${delivery}`,
+    `Payment: ${payment}`,
+    `Name: ${name}`,
+    `Mobile: ${phone}`,
+    `Address: ${address}`,
+    note ? `Note: ${note}` : ""
+  ].filter(Boolean);
+
+  const msg = encodeURIComponent(details.join("\n"));
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+  spinner?.style.setProperty("display", "inline-block");
+  btnSubmit?.setAttribute("disabled", "true");
+
+  setTimeout(() => { window.location.href = url; }, 300);
+}
+
+// === Event Bindings ===
+orderForm?.addEventListener("submit", e => {
+  e.preventDefault();
+  if (validateInputs()) placeOrder();
+});
+btnAddToCart?.addEventListener("click", addToCart);
+qtyInput?.addEventListener("input", renderCartSummary);
+qtyInput?.addEventListener("change", renderCartSummary);
+
+// === Initial Render ===
+renderCartSummary();
+window.goToOrderForm = scrollToOrderForm;
+</script>
+
+
+
+
+
+</body>
+</html>
